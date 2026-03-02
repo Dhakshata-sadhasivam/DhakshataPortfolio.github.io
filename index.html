@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio – Software Engineer & MS Student</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --card: #1a1a26;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --border: #2a2a40;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.6; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    background:rgba(10,10,15,0.85); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 5%;
+  }
+  .logo { font-size:1.3rem; font-weight:700; background:linear-gradient(135deg,var(--accent),var(--accent2)); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  nav ul { list-style:none; display:flex; gap:2rem; }
+  nav a { color:var(--muted); text-decoration:none; font-size:.9rem; letter-spacing:.05em; transition:color .2s; }
+  nav a:hover { color:var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:0 5%; text-align:center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,99,255,.15), transparent),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,212,170,.1), transparent);
+  }
+  .hero-inner { max-width:720px; }
+  .badge {
+    display:inline-block; padding:.35rem 1rem; border-radius:50px;
+    border:1px solid var(--accent); color:var(--accent); font-size:.8rem;
+    letter-spacing:.1em; text-transform:uppercase; margin-bottom:1.5rem;
+  }
+  .hero h1 { font-size:clamp(2.4rem,5vw,4rem); font-weight:800; line-height:1.15; margin-bottom:1rem; }
+  .hero h1 span { background:linear-gradient(135deg,var(--accent),var(--accent2)); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { font-size:1.1rem; color:var(--muted); max-width:560px; margin:0 auto 2rem; }
+  .cta-row { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn { padding:.75rem 1.8rem; border-radius:8px; font-size:.95rem; font-weight:600; text-decoration:none; transition:all .2s; cursor:pointer; border:none; }
+  .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; }
+  .btn-primary:hover { opacity:.88; transform:translateY(-2px); }
+  .btn-outline { border:1px solid var(--border); color:var(--text); background:transparent; }
+  .btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding:6rem 5%; max-width:1100px; margin:0 auto; }
+  .section-label { font-size:.8rem; text-transform:uppercase; letter-spacing:.15em; color:var(--accent); margin-bottom:.5rem; }
+  .section-title { font-size:clamp(1.8rem,3vw,2.5rem); font-weight:700; margin-bottom:3rem; }
+  .section-title span { color:var(--accent2); }
+
+  /* ABOUT */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; }
+  .about-text p { color:var(--muted); margin-bottom:1rem; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .stat-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; text-align:center; }
+  .stat-num { font-size:2rem; font-weight:800; background:linear-gradient(135deg,var(--accent),var(--accent2)); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat-label { font-size:.85rem; color:var(--muted); margin-top:.25rem; }
+
+  /* SKILLS */
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; }
+  .skill-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color .2s,transform .2s; }
+  .skill-card:hover { border-color:var(--accent); transform:translateY(-4px); }
+  .skill-card h3 { font-size:1rem; margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+  .skill-icon { font-size:1.4rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .tag { background:rgba(108,99,255,.15); border:1px solid rgba(108,99,255,.3); color:var(--accent); font-size:.8rem; padding:.3rem .7rem; border-radius:50px; }
+  .tag.green { background:rgba(0,212,170,.12); border-color:rgba(0,212,170,.3); color:var(--accent2); }
+
+  /* EXPERIENCE */
+  .timeline { position:relative; }
+  .timeline::before { content:''; position:absolute; left:20px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,var(--accent),var(--accent2)); border-radius:2px; }
+  .tl-item { padding-left:60px; margin-bottom:2.5rem; position:relative; }
+  .tl-dot { position:absolute; left:12px; top:4px; width:18px; height:18px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); border:3px solid var(--bg); }
+  .tl-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color .2s; }
+  .tl-card:hover { border-color:var(--accent); }
+  .tl-header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem; }
+  .tl-title { font-weight:700; font-size:1.05rem; }
+  .tl-company { color:var(--accent2); font-size:.9rem; }
+  .tl-date { color:var(--muted); font-size:.85rem; }
+  .tl-card ul { color:var(--muted); font-size:.9rem; padding-left:1.2rem; }
+  .tl-card li { margin-bottom:.5rem; }
+
+  /* PROJECTS */
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+  .proj-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:all .2s; }
+  .proj-card:hover { border-color:var(--accent2); transform:translateY(-4px); }
+  .proj-emoji { font-size:2rem; margin-bottom:.75rem; }
+  .proj-card h3 { font-size:1rem; font-weight:700; margin-bottom:.5rem; }
+  .proj-card p { color:var(--muted); font-size:.875rem; margin-bottom:1rem; }
+
+  /* PUBLICATIONS */
+  .pub-list { display:flex; flex-direction:column; gap:1rem; }
+  .pub-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start; transition:border-color .2s; }
+  .pub-card:hover { border-color:var(--accent); }
+  .pub-num { font-size:1.5rem; font-weight:800; color:var(--accent); min-width:2rem; }
+  .pub-card h3 { font-size:.95rem; font-weight:600; margin-bottom:.25rem; }
+  .pub-card p { color:var(--muted); font-size:.85rem; }
+
+  /* AWARDS */
+  .awards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+  .award-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; display:flex; gap:1rem; align-items:center; }
+  .award-icon { font-size:1.8rem; }
+  .award-card h3 { font-size:.9rem; font-weight:600; }
+  .award-card p { color:var(--muted); font-size:.8rem; }
+
+  /* CONTACT */
+  .contact-wrap { text-align:center; max-width:540px; margin:0 auto; }
+  .contact-wrap p { color:var(--muted); margin-bottom:2rem; }
+  .contact-links { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .contact-btn { display:flex; align-items:center; gap:.5rem; padding:.75rem 1.5rem; border-radius:8px; background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:.9rem; transition:all .2s; }
+  .contact-btn:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  /* FOOTER */
+  footer { text-align:center; padding:2rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); margin-top:4rem; }
+
+  @media(max-width:680px){
+    .about-grid { grid-template-columns:1fr; }
+    nav ul { gap:1rem; }
+    .tl-header { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">{'Dev'}</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="badge">🎓 MS Student · USA</div>
+    <h1>Hi, I'm a <span>Software Engineer</span> & Data Enthusiast</h1>
+    <p>4+ years building scalable backend systems and data pipelines at global fintech & transport companies. Now pursuing my Master's to push the frontier of AI & distributed systems.</p>
+    <div class="cta-row">
+      <a href="#experience" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Turning Data Into <span>Impact</span></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a software engineer with 4 years of professional experience building high-throughput data pipelines, scalable backend systems, and AI-powered applications for global clients in fintech and transportation.</p>
+      <p>I've worked with companies like SNCF (French Railways), FAB, NEDBANK, HDFC, and Airtel — delivering systems that process millions of transactions with low latency and high reliability.</p>
+      <p>Currently pursuing my <strong>Master's degree in Computer Science at University of North Carolina,Charlotte (UNCC)</strong>, where I'm deepening my expertise in machine learning, distributed systems, and Gen AI to build the next generation of intelligent software.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">Years of Experience</div></div>
+      <div class="stat-card"><div class="stat-num">40%</div><div class="stat-label">Throughput Increase (Kafka)</div></div>
+      <div class="stat-card"><div class="stat-num">10K+</div><div class="stat-label">Simultaneous Transactions</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Published Research Papers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Tech Stack</div>
+  <div class="section-title">Skills & <span>Technologies</span></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3><span class="skill-icon">🗄️</span> Data Engineering</h3>
+      <div class="tags">
+        <span class="tag">Apache Kafka</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Liquibase</span>
+        <span class="tag">PowerBI</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="skill-icon">🤖</span> AI & Machine Learning</h3>
+      <div class="tags">
+        <span class="tag green">TensorFlow Lite</span>
+        <span class="tag green">OpenCV</span>
+        <span class="tag green">Pandas</span>
+        <span class="tag green">NumPy</span>
+        <span class="tag green">RAG</span>
+        <span class="tag green">Spark</span>
+        <span class="tag green">LangChain</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="skill-icon">🔧</span> Backend & APIs</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">AJAX</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Spring MVC</span>
+        <span class="tag">Spring Batch</span>
+        <span class="tag">JUnit</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3><span class="skill-icon">📱</span> Mobile & Edge</h3>
+      <div class="tags">
+        <span class="tag green">Android</span>
+        <span class="tag green">NFC</span>
+        <span class="tag green">Bluetooth</span>
+        <span class="tag green">Edge AI</span>
+        <span class="tag green">Computer Vision</span>
+        <span class="tag green">Brain-Computer Interface(HCI)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Professional <span>Experience</span></div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title">Software Developer</div>
+            <div class="tl-company">Worldline Global Services — Chennai, India</div>
+          </div>
+          <div class="tl-date">Jul 2023 – Aug 2024</div>
+        </div>
+        <ul>
+          <li>Architected real-time data ingestion pipelines using Apache Kafka for SNCF (French Railways), increasing throughput by <strong>40%</strong> and reducing ingestion latency from minutes to milliseconds.</li>
+          <li>Leveraged SQL, stored procedures, and Liquibase to manage complex data transformations and schema versioning across enterprise environments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title">Software Developer</div>
+            <div class="tl-company">Financial Software Systems (FSS) — Chennai, India</div>
+          </div>
+          <div class="tl-date">Dec 2020 – Jul 2023</div>
+        </div>
+        <ul>
+          <li>Scaled the PoSability Engine to handle <strong>10,000+ simultaneous transactions</strong> using PostgreSQL optimization for major global banks including FAB and NEDBANK.</li>
+          <li>Engineered secure backend integrations for the AEPS financial portal and implemented observability solutions for real-time failure tracking for HDFC and Airtel.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title">Software Developer Intern (Data Visualization)</div>
+            <div class="tl-company">Titan Company Ltd. R&D — Bangalore, India</div>
+          </div>
+          <div class="tl-date">Feb – May 2020</div>
+        </div>
+        <ul>
+          <li>Built Project Connect — a custom dashboard using AJAX replacing manual reporting with automated project tracking for the R&D division.</li>
+          <li>Designed an NFC-based smartwatch application for real-time time synchronization and system updates.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">Academic <span>Projects</span></div>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-emoji">🌿</div>
+      <h3>Sustainable Ride Suggestion</h3>
+      <p>Predictive recommender system modeling travel time, cost, and CO₂ impact for taxi vs. bike/scooter trips with real-time optimal route suggestions.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-emoji">🪪</div>
+      <h3>Smart Attendance System</h3>
+      <p>Contactless biometric verification using facial recognition + Bluetooth proximity with on-device TFLite AI processing for secure automated check-ins.</p>
+      <div class="tags"><span class="tag green">TensorFlow Lite</span><span class="tag green">Android</span><span class="tag green">Python</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-emoji">🚦</div>
+      <h3>Traffic Intelligence</h3>
+      <p>Real-time image processing application using OpenCV to automate detection of traffic violations from live and recorded video streams.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-emoji">😴</div>
+      <h3>Drowsy Driver Detection</h3>
+      <p>Safety-critical monitoring system using real-time facial landmark tracking via OpenCV to detect driver fatigue and trigger automated alerts.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-label">Research</div>
+  <div class="section-title">Published <span>Papers</span></div>
+  <div class="pub-list">
+    <div class="pub-card">
+      <div class="pub-num">01</div>
+      <div>
+        <h3>
+          <a href="https://ieeexplore.ieee.org/document/9456194" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px; transition:color .2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='inherit'">
+            Real-Time Thought Controlled Action for Paralytic Patient using EEG
+          </a>
+        </h3>
+        <p>2nd International Conference for Emerging Technology (INCET), 2021 · Brain-Computer Interface enabling paralyzed patients to control gaming interfaces in real-time via EEG signals.</p>
+      </div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-num">02</div>
+      <div>
+        <h3>
+          <a href="https://ieeexplore.ieee.org/document/9399605" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px; transition:color .2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='inherit'">
+            Real Time Electric Light Control using EOG Signals
+          </a>
+        </h3>
+        <p>2nd International Conference for Emerging Technology (INCET), 2021 · EOG-based system enabling individuals with mobility impairments to control home automation seamlessly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section>
+  <div class="section-label">Recognition</div>
+  <div class="section-title">Awards & <span>Certifications</span></div>
+  <div class="awards-grid">
+    <div class="award-card"><div class="award-icon">🏆</div><div><h3>Champion of the Quarter</h3><p>FSS Technologies, 2021</p></div></div>
+    <div class="award-card"><div class="award-icon">🥇</div><div><h3>1st Place, National Project Expo</h3><p>AI For Fifth Gen Intelligent Systems, 2019</p></div></div>
+    <div class="award-card"><div class="award-icon">🥈</div><div><h3>2nd Place, IEEE Project Expo</h3><p>Women in Engineering</p></div></div>
+    <div class="award-card"><div class="award-icon">📜</div><div><h3>IBM — Python for Data Science, AI & Dev</h3><p>Professional Certificate</p></div></div>
+    <div class="award-card"><div class="award-icon">📜</div><div><h3>IBM — Machine Learning with Python</h3><p>Specialist Certificate</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Get In <span>Touch</span></div>
+    <p>I'm open to internship opportunities, research collaborations, and full-time roles. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:dmaheswa@charlotte.edu" class="contact-btn">✉️ Email</a>
+      <a href="https://www.linkedin.com/in/dhakshata-ms-aa1099180/" class="contact-btn">💼 LinkedIn</a>
+      <a href="https://github.com/DHAKSHATASADHASIVAM" class="contact-btn">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with ❤️ · © 2026 · Dhakshata</p>
+</footer>
+
+</body>
+</html>
